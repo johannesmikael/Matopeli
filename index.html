@@ -14,8 +14,9 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
-<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 </head>
 <body>
 <style>
@@ -914,7 +915,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 /* PWA shell: service worker + discreet install button. Independent of the game. */
 (() => {
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(() => {}); });
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' }).catch(() => {}); });
   }
   const btn = document.getElementById('install');
   let deferred = null;
